@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Monthly Reports | Smart Financial Planner{% endblock %}
+{% block page_title %}Monthly Financial Reports{% endblock %}
+{% block page_subtitle %}Filter your financial activity by month or custom dates and export a PDF report{% endblock %}
+
+{% block topbar_actions %}
+<button id="exportPdfBtn" type="button" class="btn btn-primary">&#128196; Export PDF Report</button>
+{% endblock %}
+
+{% block content %}
+<section class="card">
+  <form id="reportFilterForm" class="filter-bar">
+    <div class="form-group">
+      <label for="reportMonth">Quick Month Select</label>
+      <input type="month" id="reportMonth" class="input-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="reportStartDate">Custom Start Date</label>
+      <input type="date" id="reportStartDate" class="input-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="reportEndDate">Custom End Date</label>
+      <input type="date" id="reportEndDate" class="input-control" />
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Generate Report</button>
+      <button type="button" id="reportCurrentMonthBtn" class="btn btn-outline">This Month</button>
+    </div>
+  </form>
+</section>
+
+<section class="summary-strip">
+  <div class="strip-item">
+    <span class="strip-label">Total Income</span>
+    <strong class="strip-value text-success" id="repIncome">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Total Expenses</span>
+    <strong class="strip-value text-danger" id="repExpenses">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Net Savings</span>
+    <strong class="strip-value" id="repNetSavings">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Savings Rate</span>
+    <strong class="strip-value text-primary" id="repSavingsRate">--</strong>
+  </div>
+</section>
+
+<section class="dashboard-bottom-grid">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Expense Breakdown by Category</h2>
+        <p class="card-subtitle" id="repDateRangeLabel">Selected period</p>
+      </div>
+    </div>
+    <div id="repCategoryTable" class="table-responsive">
+      <div class="loading-placeholder">Loading breakdown...</div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Budget Adherence</h2>
+        <p class="card-subtitle">Monthly limits vs actual spending</p>
+      </div>
+    </div>
+    <div id="repBudgetTable" class="table-responsive">
+      <div class="loading-placeholder">Loading budget report...</div>
+    </div>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Statement of Transactions</h2>
+      <p class="card-subtitle">All income and expense entries within the selected date range</p>
+    </div>
+  </div>
+  <div id="repTransactionsTable" class="table-responsive">
+    <div class="loading-placeholder">Loading transactions...</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

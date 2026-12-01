@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Transactions | Smart Financial Planner{% endblock %}
+{% block page_title %}Income &amp; Expenses{% endblock %}
+{% block page_subtitle %}Record, categorize, filter, and manage all your transactions{% endblock %}
+
+{% block topbar_actions %}
+<button id="openAddTxBtn" type="button" class="btn btn-primary">+ Add Transaction</button>
+{% endblock %}
+
+{% block content %}
+<div id="txBudgetAlertBanner" class="alerts-stack hidden"></div>
+
+<section class="summary-strip">
+  <div class="strip-item">
+    <span class="strip-label">Filtered Income</span>
+    <strong class="strip-value text-success" id="txTotalIncome">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Filtered Expenses</span>
+    <strong class="strip-value text-danger" id="txTotalExpenses">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Net Balance</span>
+    <strong class="strip-value" id="txNetBalance">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Transactions</span>
+    <strong class="strip-value" id="txCount">0</strong>
+  </div>
+</section>
+
+<section class="card">
+  <form id="txFilterForm" class="filter-bar">
+    <div class="form-group">
+      <label for="filterType">Type</label>
+      <select id="filterType" class="input-control">
+        <option value="">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="filterCategory">Category</label>
+      <select id="filterCategory" class="input-control">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="filterStartDate">From Date</label>
+      <input type="date" id="filterStartDate" class="input-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="filterEndDate">To Date</label>
+      <input type="date" id="filterEndDate" class="input-control" />
+    </div>
+
+    <div class="form-group filter-search">
+      <label for="filterSearch">Search</label>
+      <input type="text" id="filterSearch" class="input-control" placeholder="Description or method..." />
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <button type="button" id="resetFilterBtn" class="btn btn-outline">Reset</button>
+    </div>
+  </form>
+
+  <div id="txTableContainer" class="table-responsive">
+    <div class="loading-placeholder">Loading transactions...</div>
+  </div>
+</section>
+
+<!-- Add / Edit Transaction Modal -->
+<div id="txModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+  <div class="modal-backdrop" data-close-modal="txModal"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="txModalTitle">Add Transaction</h2>
+      <button type="button" class="icon-btn" data-close-modal="txModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="txForm" class="form-stack" novalidate>
+      <input type="hidden" id="txId" />
+      <div id="txFormError" class="alert-box alert-error hidden"></div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="txType">Transaction Type</label>
+          <select id="txType" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="txAmount">Amount ({{ currency_symbol }})</label>
+          <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="txCategory">Category</label>
+          <select id="txCategory" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="txDate">Date</label>
+          <input type="date" id="txDate" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="txDescription">Description</label>
+        <input type="text" id="txDescription" placeholder="e.g., Weekly groceries, Monthly salary" required maxlength="255" />
+      </div>
+
+      <div class="form-group">
+        <label for="txMethod">Payment Method</label>
+        <select id="txMethod">
+          <option value="UPI / Bank">UPI / Bank</option>
+          <option value="Card">Debit / Credit Card</option>
+          <option value="Cash">Cash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Auto-Debit">Auto-Debit</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="txModal">Cancel</button>
+        <button type="submit" id="txSaveBtn" class="btn btn-primary">
+          <span class="btn-text">Save Transaction</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

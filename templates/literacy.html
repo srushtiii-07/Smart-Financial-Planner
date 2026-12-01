@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Financial Literacy | Smart Financial Planner{% endblock %}
+{% block page_title %}Financial Literacy Hub{% endblock %}
+{% block page_subtitle %}Simple educational guides and practical money-saving tips for everyday life{% endblock %}
+
+{% block content %}
+<section class="card literacy-toolbar">
+  <div class="literacy-filters">
+    <div class="form-group filter-search">
+      <label for="literacySearch">Search Guides</label>
+      <input type="text" id="literacySearch" class="input-control" placeholder="Search budgeting, emergency fund, debt..." />
+    </div>
+
+    <div class="form-group">
+      <label for="literacyCategory">Topic</label>
+      <select id="literacyCategory" class="input-control">
+        <option value="All">All Topics</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="tipsAudience">Tips Audience</label>
+      <select id="tipsAudience" class="input-control">
+        <option value="All">Everyone</option>
+        <option value="Students">Students</option>
+        <option value="Families">Families</option>
+        <option value="Salaried">Salaried Employees</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="literacy-layout">
+  <div>
+    <h2 class="section-heading">Educational Articles</h2>
+    <div id="articlesGrid" class="articles-grid">
+      <div class="card loading-placeholder">Loading articles...</div>
+    </div>
+  </div>
+
+  <aside>
+    <h2 class="section-heading">Practical Money-Saving Tips</h2>
+    <div id="tipsList" class="tips-stack">
+      <div class="card loading-placeholder">Loading tips...</div>
+    </div>
+  </aside>
+</section>
+
+<!-- Article Reader Modal -->
+<div id="articleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+  <div class="modal-backdrop" data-close-modal="articleModal"></div>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <div>
+        <span id="articleModalBadge" class="badge badge-primary">Topic</span>
+        <h2 id="articleModalTitle">Article Title</h2>
+        <p id="articleModalMeta" class="card-subtitle"></p>
+      </div>
+      <button type="button" class="icon-btn" data-close-modal="articleModal" aria-label="Close">&times;</button>
+    </div>
+    <div id="articleModalBody" class="article-body"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" data-close-modal="articleModal">Done Reading</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/literacy.js') }}"></script>
+{% endblock %}

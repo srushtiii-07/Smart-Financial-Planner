@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Dashboard | Smart Financial Planner{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script>
+    window.APP_CONFIG = {
+      currencyCode: "{{ currency_code }}",
+      currencySymbol: "{{ currency_symbol }}",
+      userName: "{{ current_user.full_name if current_user else '' }}",
+      userType: "{{ current_user.user_type if current_user else 'citizen' }}"
+    };
+  </script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">&#8377;</div>
+        <div>
+          <div class="brand-title">Smart Finance</div>
+          <div class="brand-subtitle">Public Budget Planner</div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close Menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('pages.dashboard_page') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+          <span class="nav-icon">&#9638;</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="{{ url_for('pages.transactions_page') }}" class="nav-item {% if active_page == 'transactions' %}active{% endif %}">
+          <span class="nav-icon">&#8644;</span>
+          <span>Transactions</span>
+        </a>
+        <a href="{{ url_for('pages.budgets_page') }}" class="nav-item {% if active_page == 'budgets' %}active{% endif %}">
+          <span class="nav-icon">&#9878;</span>
+          <span>Monthly Budgets</span>
+        </a>
+        <a href="{{ url_for('pages.savings_page') }}" class="nav-item {% if active_page == 'savings' %}active{% endif %}">
+          <span class="nav-icon">&#9733;</span>
+          <span>Savings Goals</span>
+        </a>
+        <a href="{{ url_for('pages.literacy_page') }}" class="nav-item {% if active_page == 'literacy' %}active{% endif %}">
+          <span class="nav-icon">&#128214;</span>
+          <span>Financial Literacy</span>
+        </a>
+        <a href="{{ url_for('pages.reports_page') }}" class="nav-item {% if active_page == 'reports' %}active{% endif %}">
+          <span class="nav-icon">&#128196;</span>
+          <span>Monthly Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">{{ current_user.full_name[0]|upper if current_user else 'U' }}</div>
+          <div class="user-meta">
+            <div class="user-name">{{ current_user.full_name if current_user else 'User' }}</div>
+            <div class="user-role">{{ current_user.user_type|title if current_user else 'Citizen' }} &middot; {{ currency_code }}</div>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-block btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open Menu">&#9776;</button>
+          <div>
+            <h1 class="page-title">{% block page_title %}Overview{% endblock %}</h1>
+            <p class="page-subtitle">{% block page_subtitle %}Manage your money clearly and confidently{% endblock %}</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          {% block topbar_actions %}{% endblock %}
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

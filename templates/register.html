@@ -1,0 +1,64 @@
+{% extends "auth_base.html" %}
+{% block title %}Create Account | Smart Financial Planner{% endblock %}
+
+{% block content %}
+<div class="auth-card-header">
+  <h2>Create Your Account</h2>
+  <p>Start planning your monthly budget and savings goals in minutes.</p>
+</div>
+
+<div id="authError" class="alert-box alert-error hidden" role="alert"></div>
+
+<form id="registerForm" class="form-stack" novalidate>
+  <div class="form-group">
+    <label for="regName">Full Name</label>
+    <input type="text" id="regName" name="full_name" placeholder="e.g., Priya Verma" required minlength="2" />
+  </div>
+
+  <div class="form-group">
+    <label for="regEmail">Email Address</label>
+    <input type="email" id="regEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
+  </div>
+
+  <div class="form-row-2">
+    <div class="form-group">
+      <label for="regUserType">I am a...</label>
+      <select id="regUserType" name="user_type">
+        <option value="student">Student</option>
+        <option value="family">Family Manager</option>
+        <option value="salaried" selected>Salaried Employee</option>
+        <option value="citizen">General Citizen</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="regCurrency">Preferred Currency</label>
+      <select id="regCurrency" name="currency">
+        <option value="INR" selected>INR (&#8377;)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (&euro;)</option>
+        <option value="GBP">GBP (&pound;)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="regPassword">Password</label>
+    <input type="password" id="regPassword" name="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password" />
+  </div>
+
+  <div class="form-group">
+    <label for="regConfirmPassword">Confirm Password</label>
+    <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Re-enter your password" required minlength="6" autocomplete="new-password" />
+  </div>
+
+  <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">
+    <span class="btn-text">Create Account</span>
+  </button>
+</form>
+
+<p class="auth-switch">
+  Already have an account?
+  <a href="{{ url_for('pages.login_page') }}">Sign in here</a>
+</p>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Monthly Budgets | Smart Financial Planner{% endblock %}
+{% block page_title %}Monthly Category Budgets{% endblock %}
+{% block page_subtitle %}Set spending limits per category and get alerts at 80% and 100% usage{% endblock %}
+
+{% block topbar_actions %}
+<div class="month-picker-wrap">
+  <label for="budgetMonthFilter" class="sr-only">Budget Month</label>
+  <input type="month" id="budgetMonthFilter" class="input-control" />
+</div>
+<button id="openAddBudgetBtn" type="button" class="btn btn-primary">+ Set Category Budget</button>
+{% endblock %}
+
+{% block content %}
+<div id="budgetAlertsPanel" class="alerts-stack hidden"></div>
+
+<section class="summary-strip">
+  <div class="strip-item">
+    <span class="strip-label">Total Monthly Budget</span>
+    <strong class="strip-value" id="sumTotalBudget">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Total Budgeted Spent</span>
+    <strong class="strip-value text-danger" id="sumTotalSpent">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Remaining Allowance</span>
+    <strong class="strip-value text-success" id="sumRemainingBudget">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Active Alerts</span>
+    <strong class="strip-value" id="sumAlertCount">0</strong>
+  </div>
+</section>
+
+<section id="budgetsGrid" class="cards-grid">
+  <div class="card loading-placeholder">Loading monthly budgets...</div>
+</section>
+
+<!-- Add / Edit Budget Modal -->
+<div id="budgetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+  <div class="modal-backdrop" data-close-modal="budgetModal"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="budgetModalTitle">Set Monthly Budget</h2>
+      <button type="button" class="icon-btn" data-close-modal="budgetModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="budgetForm" class="form-stack" novalidate>
+      <input type="hidden" id="budgetId" />
+      <div id="budgetFormError" class="alert-box alert-error hidden"></div>
+
+      <div class="form-group">
+        <label for="budgetCategory">Expense Category</label>
+        <select id="budgetCategory" required></select>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="budgetMonth">Month</label>
+          <input type="month" id="budgetMonth" required />
+        </div>
+
+        <div class="form-group">
+          <label for="budgetLimit">Monthly Limit ({{ currency_symbol }})</label>
+          <input type="number" id="budgetLimit" step="0.01" min="1" placeholder="e.g., 5000" required />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="budgetModal">Cancel</button>
+        <button type="submit" id="budgetSaveBtn" class="btn btn-primary">
+          <span class="btn-text">Save Budget</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/budgets.js') }}"></script>
+{% endblock %}

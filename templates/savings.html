@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Savings Goals | Smart Financial Planner{% endblock %}
+{% block page_title %}Savings Goals &amp; Planner{% endblock %}
+{% block page_subtitle %}Set target amounts with deadlines and view automatic daily, weekly, and monthly savings plans{% endblock %}
+
+{% block topbar_actions %}
+<button id="openAddGoalBtn" type="button" class="btn btn-primary">+ Create Savings Goal</button>
+{% endblock %}
+
+{% block content %}
+<section class="summary-strip">
+  <div class="strip-item">
+    <span class="strip-label">Total Goal Target</span>
+    <strong class="strip-value" id="goalsTotalTarget">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Total Saved So Far</span>
+    <strong class="strip-value text-success" id="goalsTotalSaved">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Remaining to Save</span>
+    <strong class="strip-value" id="goalsTotalRemaining">--</strong>
+  </div>
+  <div class="strip-item">
+    <span class="strip-label">Required Monthly Pace</span>
+    <strong class="strip-value text-primary" id="goalsRequiredMonthly">--</strong>
+  </div>
+</section>
+
+<section id="goalsGrid" class="cards-grid">
+  <div class="card loading-placeholder">Loading savings goals...</div>
+</section>
+
+<!-- Create / Edit Savings Goal Modal -->
+<div id="goalModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+  <div class="modal-backdrop" data-close-modal="goalModal"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="goalModalTitle">Create Savings Goal</h2>
+      <button type="button" class="icon-btn" data-close-modal="goalModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="goalForm" class="form-stack" novalidate>
+      <input type="hidden" id="goalId" />
+      <div id="goalFormError" class="alert-box alert-error hidden"></div>
+
+      <div class="form-group">
+        <label for="goalTitle">Goal Title</label>
+        <input type="text" id="goalTitle" placeholder="e.g., Emergency Fund, College Laptop" required maxlength="140" />
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="goalTarget">Target Amount ({{ currency_symbol }})</label>
+          <input type="number" id="goalTarget" step="0.01" min="1" placeholder="50000" required />
+        </div>
+
+        <div class="form-group">
+          <label for="goalCurrent">Current Saved ({{ currency_symbol }})</label>
+          <input type="number" id="goalCurrent" step="0.01" min="0" value="0" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="goalDeadline">Target Deadline</label>
+        <input type="date" id="goalDeadline" required />
+      </div>
+
+      <div id="goalLivePreview" class="calc-preview-box hidden"></div>
+
+      <div class="form-group">
+        <label for="goalNotes">Notes (Optional)</label>
+        <input type="text" id="goalNotes" placeholder="Why this goal matters to you" maxlength="255" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="goalModal">Cancel</button>
+        <button type="submit" id="goalSaveBtn" class="btn btn-primary">
+          <span class="btn-text">Save Goal</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Contribution Modal -->
+<div id="contributeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contributeModalTitle">
+  <div class="modal-backdrop" data-close-modal="contributeModal"></div>
+  <div class="modal-dialog modal-sm">
+    <div class="modal-header">
+      <h2 id="contributeModalTitle">Add Savings Deposit</h2>
+      <button type="button" class="icon-btn" data-close-modal="contributeModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="contributeForm" class="form-stack" novalidate>
+      <input type="hidden" id="contributeGoalId" />
+      <p id="contributeGoalLabel" class="card-subtitle"></p>
+      <div id="contributeError" class="alert-box alert-error hidden"></div>
+
+      <div class="form-group">
+        <label for="contributeAmount">Deposit Amount ({{ currency_symbol }})</label>
+        <input type="number" id="contributeAmount" step="0.01" min="1" placeholder="1000" required />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="contributeModal">Cancel</button>
+        <button type="submit" id="contributeSaveBtn" class="btn btn-primary">
+          <span class="btn-text">Add Deposit</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/savings.js') }}"></script>
+{% endblock %}

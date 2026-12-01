@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Smart Financial Planner{% endblock %}
+{% block page_title %}Financial Dashboard{% endblock %}
+{% block page_subtitle %}Real-time overview of your income, expenses, budgets, and savings goals{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block topbar_actions %}
+<div class="month-picker-wrap">
+  <label for="dashboardMonth" class="sr-only">Select Month</label>
+  <input type="month" id="dashboardMonth" class="input-control" />
+</div>
+<a href="{{ url_for('pages.transactions_page') }}" class="btn btn-primary">+ Add Transaction</a>
+{% endblock %}
+
+{% block content %}
+<div id="dashboardAlerts" class="alerts-stack hidden"></div>
+
+<section class="kpi-grid" aria-label="Key Financial Metrics">
+  <article class="kpi-card kpi-income">
+    <div class="kpi-label">Total Income (Month)</div>
+    <div class="kpi-value" id="kpiIncome">--</div>
+    <div class="kpi-note">Recorded earnings this month</div>
+  </article>
+
+  <article class="kpi-card kpi-expense">
+    <div class="kpi-label">Total Expenses (Month)</div>
+    <div class="kpi-value" id="kpiExpenses">--</div>
+    <div class="kpi-note">Total spending this month</div>
+  </article>
+
+  <article class="kpi-card kpi-savings">
+    <div class="kpi-label">Total Goal Savings</div>
+    <div class="kpi-value" id="kpiSavings">--</div>
+    <div class="kpi-note" id="kpiNetSavingsNote">Net monthly savings: --</div>
+  </article>
+
+  <article class="kpi-card kpi-budget">
+    <div class="kpi-label">Remaining Budget</div>
+    <div class="kpi-value" id="kpiRemainingBudget">--</div>
+    <div class="kpi-note" id="kpiBudgetNote">Across monthly category budgets</div>
+  </article>
+</section>
+
+<section class="charts-grid">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Monthly Income vs Expenses</h2>
+        <p class="card-subtitle">6-month cash flow comparison</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="incomeExpenseChart"></canvas>
+      <div id="trendEmptyState" class="empty-state hidden">
+        <p>No transaction history yet. Add your income and expenses to see the 6-month trend.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Expenses by Category</h2>
+        <p class="card-subtitle">Where your money went this month</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="expenseCategoryChart"></canvas>
+      <div id="categoryEmptyState" class="empty-state hidden">
+        <p>No expenses recorded for this month yet.</p>
+        <a href="{{ url_for('pages.transactions_page') }}" class="btn btn-outline btn-sm">Add First Expense</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="dashboard-bottom-grid">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Recent Transactions</h2>
+        <p class="card-subtitle">Your latest financial activity</p>
+      </div>
+      <a href="{{ url_for('pages.transactions_page') }}" class="btn btn-link btn-sm">View All &rarr;</a>
+    </div>
+    <div id="recentTransactionsList" class="loading-placeholder">Loading recent transactions...</div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Savings Goal Progress</h2>
+        <p class="card-subtitle">Automatic target tracking</p>
+      </div>
+      <a href="{{ url_for('pages.savings_page') }}" class="btn btn-link btn-sm">Manage Goals &rarr;</a>
+    </div>
+    <div id="dashboardGoalsList" class="loading-placeholder">Loading savings goals...</div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
