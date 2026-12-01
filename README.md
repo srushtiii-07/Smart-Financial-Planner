@@ -1,4 +1,6 @@
-# Smart Financial Literacy and Budget Planner for the Public
+# Smart Financial Planner
+
+🔗 **Project Link:** https://github.com/srushtiii-07/Smart-Financial-Planner# Smart Financial Literacy and Budget Planner for the Public
 
 A full-stack, responsive web application built with **HTML, CSS, JavaScript, Chart.js, Python Flask, and MySQL** to help students, families, salaried employees, and everyday citizens manage personal finances, control monthly spending, reach savings goals, and build practical financial literacy.
 
