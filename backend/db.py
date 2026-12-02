@@ -16,17 +16,26 @@ def _default_connect(app):
     user = app.config["DB_USER"]
     database = app.config["DB_NAME"]
 
+    connect_kwargs = {
+        "host": host,
+        "port": port,
+        "user": user,
+        "password": app.config["DB_PASSWORD"],
+        "database": database,
+        "charset": "utf8mb4",
+        "cursorclass": pymysql.cursors.DictCursor,
+        "autocommit": False,
+        "connect_timeout": 10,
+    }
+    if app.config.get("DB_SSL"):
+        ssl_ca = app.config.get("DB_SSL_CA")
+        connect_kwargs["ssl"] = {"ca": ssl_ca} if ssl_ca else {"ssl": {}}
+        if not app.config.get("DB_SSL_VERIFY", True):
+            connect_kwargs["ssl_verify_cert"] = False
+            connect_kwargs["ssl_verify_identity"] = False
+
     try:
-        return pymysql.connect(
-            host=host,
-            port=port,
-            user=user,
-            password=app.config["DB_PASSWORD"],
-            database=database,
-            charset="utf8mb4",
-            cursorclass=pymysql.cursors.DictCursor,
-            autocommit=False,
-        )
+        return pymysql.connect(**connect_kwargs)
     except pymysql.err.OperationalError as exc:
         code = exc.args[0] if exc.args else None
         if code == 1045:

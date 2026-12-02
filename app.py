@@ -2,6 +2,7 @@
 
 import os
 from flask import Flask, jsonify, render_template, request
+from werkzeug.middleware.proxy_fix import ProxyFix
 from config import Config
 from backend.db import DatabaseConnectionError
 from backend.models import UserModel
@@ -32,9 +33,14 @@ def create_app(config_class=Config, db_connect=None):
         static_folder=os.path.join(base_dir, "static"),
     )
     app.config.from_object(config_class)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     if db_connect is not None:
         app.extensions["db_connect"] = db_connect
+
+    @app.route("/health")
+    def health_check():
+        return jsonify({"status": "ok"}), 200
 
     # Register blueprints
     app.register_blueprint(pages_bp)

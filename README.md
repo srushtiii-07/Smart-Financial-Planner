@@ -1,6 +1,8 @@
 # Smart Financial Planner
 
-🔗 **Project Link:** https://github.com/srushtiii-07/Smart-Financial-Planner# Smart Financial Literacy and Budget Planner for the Public
+🔗 **Project Link:** [View on GitHub](https://github.com/srushtiii-07/Smart-Financial-Planner)
+
+## Smart Financial Literacy and Budget Planner for the Public
 
 A full-stack, responsive web application built with **HTML, CSS, JavaScript, Chart.js, Python Flask, and MySQL** to help students, families, salaried employees, and everyday citizens manage personal finances, control monthly spending, reach savings goals, and build practical financial literacy.
 
@@ -22,37 +24,37 @@ A full-stack, responsive web application built with **HTML, CSS, JavaScript, Cha
 
 ```text
 smart-financial-planner/
-├── app.py                      # Flask app factory & entry point
-├── config.py                   # Environment-based configuration
-├── requirements.txt            # Python dependencies
-├── .env.example                # Environment variable template (no hardcoded secrets)
-├── README.md                   # Setup, run, and testing instructions
-├── database/
-│   ├── schema.sql              # MySQL database & table definitions
-│   ├── seed_data.sql           # Default categories, literacy articles, saving tips
-│   └── init_db.py              # Python DB initialization + demo user seeding script
-├── backend/
-│   ├── db.py                   # PyMySQL connection & query helpers
-│   ├── models.py               # User-scoped data access models
-│   ├── routes/                 # HTML page routes & REST API blueprints
-│   │   ├── auth.py
-│   │   ├── budgets.py
-│   │   ├── dashboard.py
-│   │   ├── literacy.py
-│   │   ├── pages.py
-│   │   ├── reports.py
-│   │   ├── savings.py
-│   │   └── transactions.py
-│   └── utils/                  # Auth decorators, validators, calculations, PDF export
-│       ├── auth_helpers.py
-│       ├── calculations.py
-│       ├── pdf_generator.py
-│       └── validators.py
-├── templates/                  # Responsive Jinja2 HTML templates
-├── static/
-│   ├── css/styles.css          # Responsive desktop & mobile stylesheet
-│   └── js/                     # Modular frontend scripts & Chart.js integrations
-└── tests/                      # Automated unit & API integration tests
+Γö£ΓöÇΓöÇ app.py                      # Flask app factory & entry point
+Γö£ΓöÇΓöÇ config.py                   # Environment-based configuration
+Γö£ΓöÇΓöÇ requirements.txt            # Python dependencies
+Γö£ΓöÇΓöÇ .env.example                # Environment variable template (no hardcoded secrets)
+Γö£ΓöÇΓöÇ README.md                   # Setup, run, and testing instructions
+Γö£ΓöÇΓöÇ database/
+Γöé   Γö£ΓöÇΓöÇ schema.sql              # MySQL database & table definitions
+Γöé   Γö£ΓöÇΓöÇ seed_data.sql           # Default categories, literacy articles, saving tips
+Γöé   ΓööΓöÇΓöÇ init_db.py              # Python DB initialization + demo user seeding script
+Γö£ΓöÇΓöÇ backend/
+Γöé   Γö£ΓöÇΓöÇ db.py                   # PyMySQL connection & query helpers
+Γöé   Γö£ΓöÇΓöÇ models.py               # User-scoped data access models
+Γöé   Γö£ΓöÇΓöÇ routes/                 # HTML page routes & REST API blueprints
+Γöé   Γöé   Γö£ΓöÇΓöÇ auth.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ budgets.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ dashboard.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ literacy.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ pages.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ reports.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ savings.py
+Γöé   Γöé   ΓööΓöÇΓöÇ transactions.py
+Γöé   ΓööΓöÇΓöÇ utils/                  # Auth decorators, validators, calculations, PDF export
+Γöé       Γö£ΓöÇΓöÇ auth_helpers.py
+Γöé       Γö£ΓöÇΓöÇ calculations.py
+Γöé       Γö£ΓöÇΓöÇ pdf_generator.py
+Γöé       ΓööΓöÇΓöÇ validators.py
+Γö£ΓöÇΓöÇ templates/                  # Responsive Jinja2 HTML templates
+Γö£ΓöÇΓöÇ static/
+Γöé   Γö£ΓöÇΓöÇ css/styles.css          # Responsive desktop & mobile stylesheet
+Γöé   ΓööΓöÇΓöÇ js/                     # Modular frontend scripts & Chart.js integrations
+ΓööΓöÇΓöÇ tests/                      # Automated unit & API integration tests
 ```
 
 ---
@@ -190,3 +192,26 @@ pytest -v
 5. **Savings Goals**: Create a goal with a future deadline, observe automatic daily/weekly/monthly calculations, and click **+ Add Deposit**.
 6. **Financial Literacy**: Search articles, open the reader modal, and filter tips by audience.
 7. **Monthly Reports**: Select a month or custom date range and click **Export PDF Report** to download a complete PDF statement.
+
+---
+
+## Cloud Deployment (Vercel)
+
+This project includes `vercel.json`, `api/index.py`, and `.vercelignore` for serverless deployment on **Vercel**. Because Vercel does not host MySQL, connect it to a free cloud MySQL provider such as **Aiven for MySQL** or **TiDB Cloud Serverless**.
+
+1. **Provision Cloud MySQL**: Create a free MySQL database (e.g., on [Aiven](https://aiven.io)) and note `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`.
+2. **Initialize Tables Once From Your PC**:
+   ```powershell
+   $env:DB_HOST="<your-cloud-host>"
+   $env:DB_PORT="<your-cloud-port>"
+   $env:DB_USER="<your-cloud-user>"
+   $env:DB_PASSWORD="<your-cloud-password>"
+   $env:DB_NAME="<your-cloud-db>"
+   $env:DB_SSL="True"
+   $env:DB_SSL_VERIFY="False"
+   .\.venv\Scripts\python.exe database\init_db.py
+   ```
+3. **Deploy on Vercel**: Import the GitHub repository at [vercel.com](https://vercel.com), add the production environment variables (`FLASK_ENV=production`, `FLASK_DEBUG=False`, `SESSION_COOKIE_SECURE=True`, `SECRET_KEY`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=True`, `DB_SSL_VERIFY=False`), and click **Deploy**.
+4. **Verify**: Visit your live URL (e.g. `https://smart-financial-planner.vercel.app`) and `/health` (`{"status": "ok"}`).
+
+For full step-by-step instructions (including PythonAnywhere), see [`DEPLOYMENT.md`](DEPLOYMENT.md).

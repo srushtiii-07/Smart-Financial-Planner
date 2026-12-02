@@ -174,21 +174,30 @@ def main():
     seed_path = os.path.join(db_dir, "seed_data.sql")
 
     db_name = Config.DB_NAME
-    if not re.match(r"^[A-Za-z0-9_]+$", db_name):
-        print(f"Invalid DB_NAME '{db_name}'. Use only letters, numbers, and underscores.", file=sys.stderr)
+    if not re.match(r"^[A-Za-z0-9_$]+$", db_name):
+        print(f"Invalid DB_NAME '{db_name}'. Use only letters, numbers, underscores, and '$'.", file=sys.stderr)
         sys.exit(1)
 
     print(f"Connecting to MySQL at {Config.DB_HOST}:{Config.DB_PORT} as '{Config.DB_USER}' (target DB: '{db_name}')...")
+    connect_kwargs = {
+        "host": Config.DB_HOST,
+        "port": Config.DB_PORT,
+        "user": Config.DB_USER,
+        "password": Config.DB_PASSWORD,
+        "charset": "utf8mb4",
+        "cursorclass": pymysql.cursors.DictCursor,
+        "autocommit": False,
+        "connect_timeout": 10,
+    }
+    if getattr(Config, "DB_SSL", False):
+        ssl_ca = getattr(Config, "DB_SSL_CA", "")
+        connect_kwargs["ssl"] = {"ca": ssl_ca} if ssl_ca else {"ssl": {}}
+        if not getattr(Config, "DB_SSL_VERIFY", True):
+            connect_kwargs["ssl_verify_cert"] = False
+            connect_kwargs["ssl_verify_identity"] = False
+
     try:
-        conn = pymysql.connect(
-            host=Config.DB_HOST,
-            port=Config.DB_PORT,
-            user=Config.DB_USER,
-            password=Config.DB_PASSWORD,
-            charset="utf8mb4",
-            cursorclass=pymysql.cursors.DictCursor,
-            autocommit=False,
-        )
+        conn = pymysql.connect(**connect_kwargs)
     except pymysql.err.OperationalError as exc:
         code = exc.args[0] if exc.args else None
         if code == 1045:
@@ -203,9 +212,15 @@ def main():
 
     try:
         with conn.cursor() as cursor:
-            cursor.execute(
-                f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-            )
+            try:
+                cursor.execute(
+                    f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+                )
+            except pymysql.err.OperationalError as db_exc:
+                # Managed cloud MySQL hosts (e.g. PythonAnywhere, Aiven) often pre-create the database
+                # and restrict CREATE DATABASE privileges (error 1044). Fall through and USE it directly.
+                if not db_exc.args or db_exc.args[0] != 1044:
+                    raise
             cursor.execute(f"USE `{db_name}`")
             print("Executing schema.sql (creating any missing tables)...")
             execute_sql_file(cursor, schema_path, target_db=db_name)
