@@ -4,7 +4,7 @@ import os
 from flask import Flask, jsonify, render_template, request
 from werkzeug.middleware.proxy_fix import ProxyFix
 from config import Config
-from backend.db import DatabaseConnectionError
+from backend.db import DatabaseConnectionError, get_db_connection
 from backend.models import UserModel
 from backend.routes.auth import auth_bp
 from backend.routes.budgets import budgets_bp
@@ -41,6 +41,33 @@ def create_app(config_class=Config, db_connect=None):
     @app.route("/health")
     def health_check():
         return jsonify({"status": "ok"}), 200
+
+    app.extensions["db_initialized"] = False
+
+    @app.before_request
+    def ensure_database_initialized():
+        """Automatically create missing tables and seed data on first cloud request."""
+        if app.config.get("TESTING") or app.extensions.get("db_initialized"):
+            return
+        if request.path == "/health" or request.path.startswith("/static/"):
+            return
+        try:
+            with get_db_connection() as conn:
+                with conn.cursor() as cursor:
+                    cursor.execute("SHOW TABLES LIKE 'users'")
+                    if cursor.fetchone() is None:
+                        from database.init_db import execute_sql_file, seed_demo_user
+
+                        db_dir = os.path.join(base_dir, "database")
+                        db_name = app.config.get("DB_NAME", "finance_db")
+                        execute_sql_file(cursor, os.path.join(db_dir, "schema.sql"), target_db=db_name)
+                        execute_sql_file(cursor, os.path.join(db_dir, "seed_data.sql"), target_db=db_name)
+                        seed_demo_user(cursor)
+            app.extensions["db_initialized"] = True
+        except DatabaseConnectionError:
+            raise
+        except Exception as exc:
+            app.logger.warning("Auto DB initialization skipped: %s", exc)
 
     # Register blueprints
     app.register_blueprint(pages_bp)
