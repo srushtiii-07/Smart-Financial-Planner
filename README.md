@@ -1,6 +1,6 @@
 # Smart Financial Planner
 
-🔗 **Project Link:** [View on GitHub](https://github.com/srushtiii-07/Smart-Financial-Planner)
+
 
 ## Smart Financial Literacy and Budget Planner for the Public
 
